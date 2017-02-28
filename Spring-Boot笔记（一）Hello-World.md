@@ -36,9 +36,20 @@ public class App {
 创建好了main方法之后，执行改方法即可启动服务，在浏览器中访问http://localhost:8080/将出现Hello World，这样我简单的web服务就完成了。
 
 ## 注解解析
-
+@Configuration表明这是一个JavaConfig类，Spring Boot提倡基于Java的配置，去除xml配置文件，但是如果非得用配置文件的话，可以使用@ImportResource注解加载XML配置文件。
+@EnableAutoConfiguration注解的作用在于让Spring Boot根据应用所声明的依赖来对Spring框架进行自动配置。
+@ComponentScan扫描指定路径下的类，默认为当前包及其子包
+@SpringBootApplication是一个组合注解，等价于@Configuration、@EnableAutoConfiguration、@ComponentScan
 ## 热部署
-
+```xml
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-devtools</artifactId>
+    <optional>true</optional>
+    <version>${spring-boot.version}</version>
+</dependency>
+```
+在Eclipse中保存一个修改的类就会触发重启，在IDEA中，需要重新构建工程（Build->Build Project）。
 ## 依赖管理
 另外一种引入依赖的方式是继承spring-boot-starter-parent，使用Spring boot bom默认的配置，避免版本冲突
 ```xml
@@ -68,6 +79,27 @@ public class App {
 </dependencyManagement>
 ```
 ## 应用打包
-
-
+```xml
+<build>
+    <plugins>
+        <!-- 打包成fat包 -->
+        <plugin>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-maven-plugin</artifactId>
+            <version>1.4.3.RELEASE</version>
+            <executions>
+                <execution>
+                    <goals>
+                        <goal>repackage</goal>
+                    </goals>
+                </execution>
+            </executions>
+            <configuration>
+                <mainClass>com.alibaba.boot.App</mainClass>
+            </configuration>
+        </plugin>
+    </plugins>
+</build>
+```
+引入spring-boot-maven-plugin插件，执行mvn package命令，打包成一个可执行的jar包，使用命令 java -jar 启动应用
 
