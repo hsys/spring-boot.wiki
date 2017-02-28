@@ -12,6 +12,34 @@
     <version>${spring-boot.version}</version>
 </dependency>
 ```
+另外一种引入依赖的方式是继承spring-boot-starter-parent，使用Spring boot bom默认的配置，避免版本冲突
+```xml
+<parent>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>1.5.1.RELEASE</version>
+</parent>
+
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-web</artifactId>
+</dependency>
+```
+但是不是每个人都喜欢使用继承，或者已经有继承的parent存在了，那么可以通过设置scope为import导入
+```xml
+<dependencyManagement>
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-parent</artifactId>
+            <version>1.5.1.RELEASE</version>
+            <type>pom</type>
+            <scope>import</scope>
+        </dependency>
+    </dependencies>
+</dependencyManagement>
+```
+
 ## 创建Main方法
 ```java
 @Controller
