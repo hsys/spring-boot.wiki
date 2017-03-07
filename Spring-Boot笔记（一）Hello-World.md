@@ -37,8 +37,11 @@ public class App {
 
 ## 注解解析
 @Configuration表明这是一个JavaConfig类，Spring Boot提倡基于Java的配置，去除xml配置文件，但是如果非得用配置文件的话，可以使用@ImportResource注解加载XML配置文件。
+
 @EnableAutoConfiguration注解的作用在于让Spring Boot根据应用所声明的依赖来对Spring框架进行自动配置。
+
 @ComponentScan扫描指定路径下的类，默认为当前包及其子包
+
 @SpringBootApplication是一个组合注解，等价于@Configuration、@EnableAutoConfiguration、@ComponentScan
 ## 热部署
 ```xml
